@@ -34,11 +34,88 @@
       min-height: 100vh;
       line-height: 1.5;
       overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      letter-spacing: 2px;
+      text-shadow: var(--neon-blue-glow);
+      margin-bottom: 0.3rem;
+    }
+
+    .subtitulo {
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    .seccion-letras {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 1.5rem;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+    }
+
+    .seccion-letras h2 {
+      color: var(--neon-blue);
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .tarjeta-letra {
+      background-color: #000000;
+      border: 1px solid rgba(0, 168, 255, 0.3);
+      border-radius: 12px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .tarjeta-letra img {
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    .btn-descargar {
+      display: inline-block;
+      background-color: var(--neon-green);
+      color: #050508;
+      font-weight: 800;
+      text-decoration: none;
+      padding: 0.65rem 1.5rem;
+      border-radius: 999px;
+      box-shadow: var(--neon-green-glow);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-descargar:active {
+      transform: scale(0.96);
     }
   </style>
 </head>
 <body>
   <h1>ANGELOSTORE</h1>
-  <p>Tienda en línea próximamente.</p>
+  <p class="subtitulo">Tienda en línea próximamente.</p>
+
+  <section class="seccion-letras">
+    <h2>Letras Gratis</h2>
+    <div class="tarjeta-letra">
+      <img src="party.jpg" alt="Letra PARTY" />
+      <a href="party.jpg" download="party.jpg" class="btn-descargar">Descargar Letra</a>
+    </div>
+  </section>
 </body>
 </html>
