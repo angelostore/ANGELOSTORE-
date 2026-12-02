@@ -134,10 +134,10 @@
   <!-- Toast de notificación -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-[#101422] border border-sky-400/50 text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-2xl shadow-[0_0_25px_rgba(0,168,255,0.35)]"></div>
 
-  <!-- MODAL DE INICIO DE SESIÓN -->
-  <div id="authModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-md p-4">
+  <!-- MODAL DE INICIO DE SESIÓN (oculto al entrar, se abre al tocar "Entrar") -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/90 backdrop-blur-md p-4">
     <div class="w-full max-w-md bg-[#0b0c12] border border-sky-500/40 rounded-3xl p-6 sm:p-8 shadow-[0_0_50px_rgba(0,168,255,0.25)] relative">
-      <button type="button" onclick="loginAsGuest()" class="absolute top-4 right-4 text-xs text-slate-400 hover:text-white px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 transition">
+      <button type="button" onclick="closeAuthModal()" class="absolute top-4 right-4 text-xs text-slate-400 hover:text-white px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 transition">
         Explorar tienda ✕
       </button>
 
@@ -386,134 +386,4 @@
             <span>★ ZONA VIP EXCLUSIVA</span>
           </div>
           <h2 class="font-brand text-2xl sm:text-3xl font-black text-white">
-            CONTENIDO <span class="text-amber-400">★ PREMIUM</span>ver:bg-pink-500/25 border border-pink-500/40 text-white text-sm font-medium py-2.5 px-3 rounded-2xl transition">
-            <svg class="w-4 h-4 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke-width="2"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" stroke-width="2"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke-width="2"/></svg>
-            Instagram / X
-          </button>
-          <button onclick="completeLogin('Cliente Teléfono', 'Teléfono')" class="flex items-center justify-center gap-2 bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-white text-sm font-medium py-2.5 px-3 rounded-2xl transition">
-            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-            Teléfono
-          </button>
-        </div>
-        <form onsubmit="handleEmailLogin(event)" class="flex gap-2 pt-1">
-          <input id="customEmailInput" type="email" required placeholder="Tu correo electrónico..." class="flex-1 bg-black/70 border border-white/15 focus:border-sky-400 rounded-full px-4 py-2 text-sm text-white outline-none" />
-          <button type="submit" class="btn-neon-blue px-4 py-2 text-xs">Entrar</button>
-        </form>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- CABECERA SUPERIOR (NAVBAR)                                            -->
-  <!-- ===================================================================== -->
-  <header class="sticky top-0 z-40 bg-[#050508]/90 backdrop-blur-lg border-b border-sky-500/20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
-      <!-- Marca ANGELOSTORE (5 clics rápidos abren Panel Admin) -->
-      <div class="flex items-center gap-3">
-        <button id="brandLogoBtn" onclick="handleLogoSecretClick()" title="ANGELOSTORE" class="flex items-center gap-2.5 text-left group focus:outline-none">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#00a8ff] to-[#0055ff] flex items-center justify-center shadow-[0_0_15px_rgba(0,168,255,0.6)] group-hover:scale-105 transition">
-            <span class="font-brand text-xl font-black text-white">A</span>
-          </div>
-          <div>
-            <span class="font-brand text-lg sm:text-xl font-black text-white tracking-wider block leading-none">
-              ANGELO<span class="text-[#00a8ff]">STORE</span>
-      <!-- Pestañas Principales: Todo | Gratis | Fondos | Efectos | Recursos | ★ PREMIUM -->
-      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-        <div class="flex items-center gap-2.5 overflow-x-auto pb-1 max-w-full">
-          <button onclick="switchMainTab('all')" id="tab-all" class="main-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-[#00a8ff] text-white shadow-[0_0_16px_rgba(0,168,255,0.45)] transition shrink-0">
-            Todo
-          </button>
-          <button onclick="switchMainTab('free')" id="tab-free" class="main-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-[#0c0e17] text-slate-300 border border-white/15 hover:border-sky-400/50 transition shrink-0">
-            Gratis
-          </button>
-          <button onclick="switchMainTab('fondos')" id="tab-fondos" class="main-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-[#0c0e17] text-slate-300 border border-white/15 hover:border-sky-400/50 transition shrink-0">
-            Fondos
-          </button>
-          <button onclick="switchMainTab('efectos')" id="tab-efectos" class="main-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-[#0c0e17] text-slate-300 border border-white/15 hover:border-sky-400/50 transition shrink-0">
-            Efectos
-          </button>
-          <button onclick="switchMainTab('recursos')" id="tab-recursos" class="main-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-[#0c0e17] text-slate-300 border border-white/15 hover:border-sky-400/50 transition shrink-0">
-            Recursos
-          </button>
-          <button onclick="switchMainTab('premium')" id="tab-premium" class="main-tab px-6 py-2.5 rounded-full text-xs sm:text-sm font-black bg-[#141108] text-amber-300 border-2 border-amber-400/60 hover:border-amber-300 shadow-[0_0_18px_rgba(255,215,0,0.22)] transition shrink-0 tracking-wide">
-            ★ PREMIUM
-          </button>
-        </div>
-
-        <span id="resultsCount" class="text-xs font-semibold text-sky-400 bg-sky-500/10 border border-sky-500/25 px-3.5 py-1.5 rounded-full">
-          Mostrando recursos
-        </span>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- APARTADO EXCLUSIVO ★ PREMIUM (CON SUB-CATEGORÍAS: LETRAS, FONDOS, EFECTOS, RECURSOS) -->
-    <!-- =================================================================== -->
-    <section id="premiumDedicatedSection" class="hidden rounded-3xl bg-gradient-to-b from-[#1a1408] via-[#0c0d14] to-[#08090e] border-2 border-amber-400/70 p-6 sm:p-8 shadow-[0_0_45px_rgba(255,215,0,0.2)] space-y-6">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-amber-400/25 pb-5">
-        <div class="space-y-1">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/50 text-amber-300 text-xs font-black uppercase tracking-widest">
-            <span>★ ZONA VIP EXCLUSIVA</span>
-          </div>
-          <h3 class="font-brand text-2xl sm:text-3xl font-black text-white">
-            CONTENIDO <span class="text-amber-400">★ PREMIUM</span>
-          </h3>
-          <p class="text-xs sm:text-sm text-slate-300">
-            Explora nuestras colecciones VIP por categoría y desbloquéalas con tus <span class="text-amber-300 font-bold">Gemas Doradas</span> (300 💎) o compra directa.
-          </p>
-        </div>
-
-        <!-- Sub-categorías exclusivas dentro de ★ PREMIUM -->
-        <div class="flex items-center gap-2 overflow-x-auto pb-1">
-          <button onclick="switchPremiumSubTab('all')" id="subtab-all" class="premium-subtab px-4 py-2 rounded-full text-xs font-extrabold bg-gradient-to-r from-amber-400 to-amber-500 text-black shadow-[0_0_15px_rgba(255,215,0,0.45)] transition shrink-0">
-            Todo Premium
-          </button>
-          <button onclick="switchPremiumSubTab('letras')" id="subtab-letras" class="premium-subtab px-4 py-2 rounded-full text-xs font-bold bg-black/60 text-amber-200 border border-amber-400/40 hover:border-amber-300 transition shrink-0">
-            Letras
-          </button>
-          <button onclick="switchPremiumSubTab('fondos')" id="subtab-fondos" class="premium-subtab px-4 py-2 rounded-full text-xs font-bold bg-black/60 text-amber-200 border border-amber-400/40 hover:border-amber-300 transition shrink-0">
-            Fondos
-          </button>
-          <button onclick="switchPremiumSubTab('efectos')" id="subtab-efectos" class="premium-subtab px-4 py-2 rounded-full text-xs font-bold bg-black/60 text-amber-200 border border-amber-400/40 hover:border-amber-300 transition shrink-0">
-            Efectos
-          </button>
-          <button onclick="switchPremiumSubTab('recursos')" id="subtab-recursos" class="premium-subtab px-4 py-2 rounded-full text-xs font-bold bg-black/60 text-amber-200 border border-amber-400/40 hover:border-amber-300 transition shrink-0">
-            Recursos
-          </button>
-        </div>
-      </div>
-
-      <!-- Grid Exclusivo de Tarjetas ★ PREMIUM -->
-      <div id="premiumGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Renderizado dinámicamente vía JS -->
-      </div>
-
-      <!-- Mensaje si la búsqueda dentro de Premium no arroja coincidencias -->
-      <div id="emptyPremiumState" class="hidden text-center py-12 bg-black/50 border border-amber-400/20 rounded-2xl">
-        <p class="text-base font-bold text-amber-300">No encontramos piezas VIP con ese término</p>
-        <p class="text-xs text-slate-400 mt-1">Prueba cambiando de sub-categoría (Letras, Fondos, Efectos o Recursos) o limpiando el buscador.</p>
-        <button onclick="clearSearch()" class="btn-neon-gold mt-4 px-5 py-2 text-xs">Ver todo el contenido ★ PREMIUM</button>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- VISTA GENERAL DEL CATÁLOGO (TODO / GRATIS / FONDOS / EFECTOS / RECURSOS) -->
-    <!-- =================================================================== -->
-    <!-- BUSCADOR INTELIGENTE EN TIEMPO REAL + PESTAÑAS PRINCIPALES           -->
-    <!-- =================================================================== -->
-    <section class="space-y-4">
-      <!-- Barra de búsqueda en tiempo real -->
-      <div class="search-neon flex items-center bg-[#0c0e17] border border-sky-500/35 rounded-full px-5 py-3.5 transition">
-        <svg class="w-5 h-5 text-[#00a8ff] mr-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-        </svg>
-        <input
-          id="searchInput"
-          type="text"
-          oninput="handleSearchInput()"
-          placeholder="Buscar"
-          class="w-full bg-transparent text-white placeholder-slate-400 text-sm sm:text-base outline-none"
-        />
-        <button id="clearSearchBtn" onclick="clearSearch()" class="hidden text-xs text-slate-400 hover:text-white ml-2 px-3 py-1 rounded-full bg-white/10">
-          Limpiar
-        </button>
+            CONTENIDO <
