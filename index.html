@@ -4,20 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ANGELOSTORE | Inicio y Catálogo</title>
-  <!-- Fuentes de Google Fonts: Orbitron (Títulos) y Poppins (Interfaz) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+
   <style>
     :root {
       --bg-dark: #060b14;
       --card-bg: rgba(12, 22, 38, 0.88);
       --neon-blue: #00e5ff;
       --neon-blue-hover: #4df0ff;
-      --neon-glow: 0 0 15px rgba(0, 229, 255, 0.65), 0 0 35px rgba(0, 229, 255, 0.35);
+      --neon-glow: 0 0 15px rgba(0, 229, 255, 0.55), 0 0 30px rgba(0, 229, 255, 0.25);
       --gold: #ffd700;
-      --gold-glow: 0 0 15px rgba(255, 215, 0, 0.75), 0 0 35px rgba(255, 215, 0, 0.4);
+      --gold-glow: 0 0 15px rgba(255, 215, 0, 0.55), 0 0 25px rgba(255, 215, 0, 0.25);
       --text-main: #ffffff;
       --text-muted: #94a3b8;
     }
@@ -30,53 +29,102 @@
 
     body {
       font-family: 'Poppins', sans-serif;
-      background: radial-gradient(circle at top, #0d1f3a 0%, var(--bg-dark) 65%);
+      background: radial-gradient(circle at top, #0c1f3a 0%, var(--bg-dark) 75%);
       color: var(--text-main);
       min-height: 100vh;
       display: flex;
-      justify-content: center;
+      flex-direction: column;
       align-items: center;
+      justify-content: center;
       padding: 20px;
       overflow-x: hidden;
     }
 
-    /* ================= PANTALLA DE INICIO ================= */
+    /* Barra superior con botón de menú */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 90;
+    }
+
+    .hamburger-btn {
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      border-radius: 10px;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .hamburger-btn:hover {
+      background: rgba(0, 229, 255, 0.18);
+      box-shadow: var(--neon-glow);
+    }
+
+    .hamburger-btn span {
+      display: block;
+      width: 22px;
+      height: 3px;
+      background: var(--neon-blue);
+      border-radius: 3px;
+    }
+
+    .top-brand {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--neon-blue);
+      letter-spacing: 1.5px;
+      text-shadow: 0 0 10px rgba(0, 229, 255, 0.45);
+    }
+
+    /* Tarjeta principal */
     .hero-container {
       width: 100%;
       max-width: 440px;
       background: var(--card-bg);
-      border: 1px solid rgba(0, 229, 255, 0.3);
-      border-radius: 20px;
-      padding: 40px 28px;
+      border: 1px solid rgba(0, 229, 255, 0.28);
+      border-radius: 22px;
+      padding: 32px 24px;
       text-align: center;
-      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7), inset 0 0 20px rgba(0, 229, 255, 0.08);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7), var(--neon-glow);
       backdrop-filter: blur(10px);
-      animation: fadeIn 0.5s ease-out;
+      animation: fadeIn 0.45s ease;
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(15px); }
+      from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     .brand-title {
       font-family: 'Orbitron', sans-serif;
-      font-size: clamp(1.9rem, 6vw, 2.5rem);
+      font-size: clamp(1.8rem, 7vw, 2.4rem);
       font-weight: 900;
-      letter-spacing: 2px;
       color: var(--neon-blue);
-      text-shadow: 0 0 10px rgba(0, 229, 255, 0.8), 0 0 25px rgba(0, 229, 255, 0.5);
+      letter-spacing: 2px;
+      text-shadow: 0 0 12px rgba(0, 229, 255, 0.75);
       margin-bottom: 8px;
-      user-select: none;
     }
 
     .brand-subtitle {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: var(--text-muted);
-      margin-bottom: 30px;
+      margin-bottom: 28px;
     }
 
-    /* Botones Azul Claro Brillante */
     .btn-group {
       display: flex;
       flex-direction: column;
@@ -85,7 +133,7 @@
 
     .btn-neon {
       width: 100%;
-      padding: 14px 20px;
+      padding: 14px 18px;
       border: none;
       border-radius: 12px;
       background: var(--neon-blue);
@@ -100,114 +148,86 @@
       gap: 10px;
       box-shadow: var(--neon-glow);
       transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+      text-decoration: none;
     }
 
     .btn-neon:hover {
       background: var(--neon-blue-hover);
       transform: translateY(-2px);
-      box-shadow: 0 0 22px rgba(0, 229, 255, 0.9), 0 0 45px rgba(0, 229, 255, 0.5);
+      box-shadow: 0 0 22px rgba(0, 229, 255, 0.85);
     }
 
     .btn-neon:active {
-      transform: scale(0.97);
+      transform: scale(0.98);
     }
 
-    .btn-neon svg {
-      width: 20px;
-      height: 20px;
-      fill: #03101c;
+    .btn-outline-neon {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(0, 229, 255, 0.55);
+      background: rgba(0, 229, 255, 0.08);
+      color: var(--neon-blue);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: 0.18s ease;
+      text-decoration: none;
+    }
+
+    .btn-outline-neon:hover {
+      background: rgba(0, 229, 255, 0.18);
+      box-shadow: var(--neon-glow);
+    }
+
+    .btn-gold {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ffd700, #ffae00);
+      color: #1a1200;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: var(--gold-glow);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 25px rgba(255, 215, 0, 0.85);
     }
 
     .divider {
       display: flex;
       align-items: center;
-      margin: 22px 0;
+      text-align: center;
       color: var(--text-muted);
-      font-size: 0.8rem;
-      text-transform: uppercase;
+      font-size: 0.78rem;
       letter-spacing: 1px;
+      margin: 18px 0 14px;
     }
 
     .divider::before,
     .divider::after {
-      content: "";
+      content: '';
       flex: 1;
-      height: 1px;
-      background: rgba(0, 229, 255, 0.25);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
     }
 
     .divider span {
-      padding: 0 12px;
+      padding: 0 10px;
     }
 
-    /* ================= INTERFAZ INTERNA (CATÁLOGO) ================= */
-    .store-wrapper {
-      display: none;
-      width: 100%;
-      max-width: 520px;
-      flex-direction: column;
-      align-items: center;
-      padding-top: 60px;
-      animation: fadeIn 0.5s ease-out;
-    }
-
-    /* Barra Superior Fija con las 3 Rayitas */
-    .top-bar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 64px;
-      background: rgba(6, 11, 20, 0.9);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(0, 229, 255, 0.25);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 20px;
-      z-index: 90;
-    }
-
-    .hamburger-btn {
-      background: none;
-      border: 1px solid rgba(0, 229, 255, 0.4);
-      border-radius: 10px;
-      width: 44px;
-      height: 44px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 5px;
-      cursor: pointer;
-      box-shadow: 0 0 10px rgba(0, 229, 255, 0.25);
-      transition: 0.2s;
-    }
-
-    .hamburger-btn:hover {
-      background: rgba(0, 229, 255, 0.15);
-      box-shadow: var(--neon-glow);
-    }
-
-    .hamburger-btn span {
-      display: block;
-      width: 22px;
-      height: 3px;
-      background: var(--neon-blue);
-      border-radius: 3px;
-      box-shadow: 0 0 8px var(--neon-blue);
-    }
-
-    .top-brand {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 1.2rem;
-      font-weight: 900;
-      color: var(--neon-blue);
-      text-shadow: 0 0 10px rgba(0, 229, 255, 0.7);
-      letter-spacing: 1.5px;
-    }
-
-    /* Menú Lateral Deslizable (Drawer) */
+    /* Menú lateral */
     .drawer-overlay {
       position: fixed;
       inset: 0;
@@ -228,13 +248,13 @@
       width: 270px;
       height: 100%;
       background: #091322;
-      border-right: 1px solid var(--neon-blue);
+      border-right: 1px solid rgba(0, 229, 255, 0.3);
       box-shadow: 5px 0 30px rgba(0, 0, 0, 0.8);
       padding: 24px 20px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      transition: left 0.3s ease;
+      gap: 14px;
+      transition: left 0.28s ease;
       z-index: 120;
     }
 
@@ -244,186 +264,75 @@
 
     .drawer-header {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-bottom: 28px;
-      padding-bottom: 14px;
+      justify-content: space-between;
       border-bottom: 1px solid rgba(0, 229, 255, 0.2);
-    }
-
-    .drawer-user {
-      font-size: 0.9rem;
-      color: #cbd5e1;
-      margin-bottom: 20px;
-      background: rgba(0, 229, 255, 0.08);
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(0, 229, 255, 0.25);
-    }
-
-    .drawer-links {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    /* Botón Dorado Brilloso para PREMIUM */
-    .btn-gold {
-      width: 100%;
-      padding: 14px 18px;
-      border: none;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #ffd700 0%, #ffae00 100%);
-      color: #1a1100;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.95rem;
-      font-weight: 900;
-      letter-spacing: 1px;
-      cursor: pointer;
-      box-shadow: var(--gold-glow);
-      transition: transform 0.2s, box-shadow 0.2s;
-      text-align: center;
-    }
-
-    .btn-gold:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 0 25px rgba(255, 215, 0, 0.95), 0 0 50px rgba(255, 215, 0, 0.55);
-    }
-
-    .btn-gold:active {
-      transform: scale(0.97);
-    }
-
-    /* Cuadrícula de 6 Botones del Catálogo */
-    .catalog-card {
-      width: 100%;
-      background: var(--card-bg);
-      border: 1px solid rgba(0, 229, 255, 0.3);
-      border-radius: 20px;
-      padding: 30px 24px;
-      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
-      text-align: center;
-    }
-
-    .catalog-title {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 1.5rem;
-      color: var(--neon-blue);
-      text-shadow: 0 0 12px rgba(0, 229, 255, 0.7);
+      padding-bottom: 14px;
       margin-bottom: 6px;
     }
 
-    .catalog-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-      margin-top: 24px;
-    }
-
-    .cat-btn {
-      padding: 22px 12px;
+    .close-btn {
+      background: none;
       border: none;
-      border-radius: 14px;
-      background: var(--neon-blue);
-      color: #03101c;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.92rem;
-      font-weight: 800;
-      letter-spacing: 0.8px;
+      color: var(--neon-blue);
+      font-size: 1.5rem;
       cursor: pointer;
-      box-shadow: var(--neon-glow);
-      transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      min-height: 76px;
+      line-height: 1;
     }
 
-    .cat-btn:hover {
-      background: var(--neon-blue-hover);
-      transform: translateY(-3px);
-      box-shadow: 0 0 22px rgba(0, 229, 255, 0.95), 0 0 45px rgba(0, 229, 255, 0.5);
+    .drawer-user {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background: rgba(0, 229, 255, 0.06);
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(0, 229, 255, 0.15);
     }
 
-    .cat-btn:active {
-      transform: scale(0.96);
-    }
-
-    /* Vista de Sección Abierta / Vista Premium */
-    .sub-view {
-      display: none;
-      width: 100%;
-      background: var(--card-bg);
-      border: 1px solid rgba(0, 229, 255, 0.35);
-      border-radius: 20px;
-      padding: 32px 24px;
-      text-align: center;
-      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
-      animation: fadeIn 0.35s ease;
-    }
-
-    .premium-box {
-      border: 1px solid var(--gold);
-      box-shadow: var(--gold-glow);
-    }
-
-    .premium-title {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 1.8rem;
-      font-weight: 900;
-      color: var(--gold);
-      text-shadow: 0 0 15px rgba(255, 215, 0, 0.9), 0 0 35px rgba(255, 215, 0, 0.6);
-      margin-bottom: 12px;
-      letter-spacing: 2px;
-    }
-
-    /* ================= MODALES Y TOAST ================= */
+    /* Modales */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(3, 8, 16, 0.85);
-      backdrop-filter: blur(6px);
+      background: rgba(2, 6, 14, 0.82);
+      backdrop-filter: blur(5px);
       display: none;
-      justify-content: center;
       align-items: center;
+      justify-content: center;
       padding: 20px;
-      z-index: 150;
+      z-index: 130;
     }
 
     .modal-overlay.active {
       display: flex;
-      animation: fadeIn 0.25s ease;
     }
 
     .modal-box {
       width: 100%;
       max-width: 400px;
       background: #0b1628;
-      border: 1px solid var(--neon-blue);
+      border: 1px solid rgba(0, 229, 255, 0.35);
       border-radius: 18px;
       padding: 28px 24px;
-      box-shadow: var(--neon-glow);
       position: relative;
+      box-shadow: var(--neon-glow);
       text-align: left;
     }
 
-    .close-btn {
+    .modal-close {
       position: absolute;
       top: 14px;
       right: 16px;
       background: none;
       border: none;
       color: var(--neon-blue);
-      font-size: 1.6rem;
+      font-size: 1.5rem;
       cursor: pointer;
-      line-height: 1;
     }
 
     .modal-title {
       font-family: 'Orbitron', sans-serif;
       color: var(--neon-blue);
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       margin-bottom: 18px;
       text-align: center;
     }
@@ -435,8 +344,8 @@
     .form-group label {
       display: block;
       font-size: 0.85rem;
-      margin-bottom: 6px;
       color: #cbd5e1;
+      margin-bottom: 6px;
     }
 
     .form-group input {
@@ -453,188 +362,194 @@
 
     .form-group input:focus {
       border-color: var(--neon-blue);
-      box-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
+      box-shadow: 0 0 10px rgba(0, 229, 255, 0.35);
     }
 
+    /* Vista del catálogo */
+    .catalog-section {
+      display: none;
+      width: 100%;
+      max-width: 520px;
+      background: var(--card-bg);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      border-radius: 20px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: var(--neon-glow);
+      margin-top: 50px;
+    }
+
+    .catalog-section.active {
+      display: block;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 18px 0 22px;
+    }
+
+    .cat-card {
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px solid rgba(0, 229, 255, 0.25);
+      border-radius: 12px;
+      padding: 14px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #e2e8f0;
+    }
+
+    /* Toast de notificación */
     .toast {
       position: fixed;
       bottom: 24px;
       left: 50%;
       transform: translateX(-50%) translateY(100px);
-      background: #09182d;
+      background: #0d213d;
+      color: var(--neon-blue);
       border: 1px solid var(--neon-blue);
-      color: #fff;
-      padding: 12px 22px;
+      padding: 12px 20px;
       border-radius: 12px;
-      font-size: 0.9rem;
-      font-weight: 500;
+      font-size: 0.88rem;
+      font-weight: 600;
       box-shadow: var(--neon-glow);
-      transition: transform 0.3s ease;
+      opacity: 0;
+      transition: transform 0.3s ease, opacity 0.3s ease;
       z-index: 200;
-      text-align: center;
       max-width: 90%;
+      text-align: center;
     }
 
     .toast.show {
       transform: translateX(-50%) translateY(0);
+      opacity: 1;
     }
   </style>
 </head>
 <body>
 
-  <!-- ================= 1. PANTALLA DE INICIO ================= -->
-  <main class="hero-container" id="authScreen">
+  <!-- Barra superior -->
+  <header class="top-bar">
+    <button class="hamburger-btn" onclick="toggleDrawer()" aria-label="Abrir menú">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <div class="top-brand">ANGELOSTORE</div>
+    <div style="width: 44px;"></div>
+  </header>
+
+  <!-- Menú lateral -->
+  <div class="drawer-overlay" id="drawerOverlay" onclick="toggleDrawer()"></div>
+  <aside class="side-drawer" id="sideDrawer">
+    <div class="drawer-header">
+      <span class="top-brand">MENÚ</span>
+      <button class="close-btn" onclick="toggleDrawer()">&times;</button>
+    </div>
+    <div class="drawer-user" id="drawerStatus">Estado: Invitado</div>
+    <button class="btn-outline-neon" onclick="toggleDrawer(); showHome();">Inicio</button>
+    <button class="btn-outline-neon" onclick="toggleDrawer(); openCatalog();">Ver Catálogo</button>
+    <button class="btn-outline-neon" onclick="toggleDrawer(); openModal('loginModal');">Iniciar Sesión</button>
+    <button class="btn-outline-neon" onclick="toggleDrawer(); openModal('registerModal');">Registrarse</button>
+  </aside>
+
+  <!-- Pantalla de inicio -->
+  <main class="hero-container" id="heroSection">
     <h1 class="brand-title">ANGELOSTORE</h1>
     <p class="brand-subtitle">Tu tienda digital, recursos y diseños exclusivos</p>
 
     <div class="btn-group">
       <button class="btn-neon" onclick="openModal('loginModal')">Iniciar Sesión</button>
-      <button class="btn-neon" onclick="openModal('registerModal')">Registrarse</button>
+      <button class="btn-outline-neon" onclick="openModal('registerModal')">Registrarse</button>
     </div>
 
-    <div class="divider"><span>O continúa con</span></div>
+    <div class="divider"><span>O CONTINÚA CON</span></div>
 
     <div class="btn-group">
-      <button class="btn-neon" onclick="socialLogin('Google')">
-        <svg viewBox="0 0 24 24"><path d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81Z"/></svg>
-        Continuar con Google
+      <button class="btn-outline-neon" onclick="externalLogin('Google')">
+        <span>G</span> Continuar con Google
       </button>
-
-      <button class="btn-neon" onclick="socialLogin('Discord')">
-        <svg viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028Z"/></svg>
+      <button class="btn-outline-neon" onclick="externalLogin('Discord')">
         Continuar con Discord
       </button>
-
-      <button class="btn-neon" onclick="socialLogin('Invitado')">
-        Entrar como Invitado
-      </button>
+      <button class="btn-neon" onclick="enterAsGuest()">Entrar como Invitado</button>
     </div>
   </main>
 
-  <!-- ================= 2. PANTALLA CATÁLOGO Y MENÚ ================= -->
-  <div class="store-wrapper" id="storeScreen">
-    
-    <!-- Barra Superior con las 3 Rayitas -->
-    <header class="top-bar">
-      <button class="hamburger-btn" onclick="toggleDrawer()" aria-label="Abrir menú">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-      <div class="top-brand">ANGELOSTORE</div>
-      <div style="width: 44px;"></div> <!-- Espaciador para centrar el título -->
-    </header>
+  <!-- Vista previa del catálogo -->
+  <section class="catalog-section" id="catalogSection">
+    <h2 class="brand-title" style="font-size: 1.5rem;">CATÁLOGO ANGELOSTORE</h2>
+    <p class="brand-subtitle" style="margin-bottom: 12px;">Explora los recursos disponibles</p>
 
-    <!-- Fondo oscuro al abrir menú lateral -->
-    <div class="drawer-overlay" id="drawerOverlay" onclick="toggleDrawer()"></div>
+    <div class="catalog-grid">
+      <div class="cat-card">Packs y Recursos</div>
+      <div class="cat-card">Diseños y Flyers</div>
+      <div class="cat-card">Tipografías</div>
+      <div class="cat-card">Edición y Extras</div>
+    </div>
 
-    <!-- Menú Lateral (3 Rayitas) -->
-    <aside class="side-drawer" id="sideDrawer">
-      <div>
-        <div class="drawer-header">
-          <span class="top-brand" style="font-size: 1rem;">MENÚ</span>
-          <button class="close-btn" style="position: static;" onclick="toggleDrawer()">&times;</button>
-        </div>
+    <button class="btn-gold" onclick="showToast('¡Acceso VIP / Destacados activado!')">
+      VER DESTACADOS
+    </button>
 
-        <div class="drawer-user" id="drawerUserLabel">Usuario activo</div>
+    <button class="btn-outline-neon" style="margin-top: 14px;" onclick="showHome()">
+      Volver al Inicio
+    </button>
+  </section>
 
-        <div class="drawer-links">
-          <button class="btn-neon" onclick="showCatalogHome()">Catálogo Principal</button>
-          
-          <!-- Apartado Premium Dorado Brilloso -->
-          <button class="btn-gold" onclick="openPremiumSection()">
-            ★ PREMIUM<br><span style="font-size: 0.72rem; font-family: 'Poppins', sans-serif;">PRÓXIMAMENTE</span>
-          </button>
-        </div>
-      </div>
-
-      <button class="btn-neon" onclick="logout()">Cerrar Sesión</button>
-    </aside>
-
-    <!-- Vista Principal del Catálogo (6 Botones) -->
-    <section class="catalog-card" id="catalogMainView">
-      <h2 class="catalog-title">CATÁLOGO</h2>
-      <p style="font-size: 0.88rem; color: var(--text-muted);">Selecciona una categoría para explorar</p>
-
-      <div class="catalog-grid">
-        <button class="cat-btn" onclick="openCategory('LETRAS')">LETRAS</button>
-        <button class="cat-btn" onclick="openCategory('RECURSOS')">RECURSOS</button>
-        <button class="cat-btn" onclick="openCategory('EFECTOS')">EFECTOS</button>
-        <button class="cat-btn" onclick="openCategory('MODELOS')">MODELOS</button>
-        <button class="cat-btn" onclick="comingSoonBtn()">PRÓXIMAMENTE</button>
-        <button class="cat-btn" onclick="comingSoonBtn()">PRÓXIMAMENTE</button>
-      </div>
-    </section>
-
-    <!-- Vista Dinámica cuando se abre una categoría -->
-    <section class="sub-view" id="categoryDetailView">
-      <h2 class="catalog-title" id="selectedCategoryTitle">SECCIÓN</h2>
-      <p style="color: var(--text-muted); margin: 16px 0 26px; font-size: 0.95rem;" id="selectedCategoryDesc">
-        Contenido listo para configurar.
-      </p>
-      <button class="btn-neon" onclick="showCatalogHome()">← Volver al Catálogo</button>
-    </section>
-
-    <!-- Vista Exclusiva PREMIUM (Dorado Brilloso) -->
-    <section class="sub-view premium-box" id="premiumView">
-      <h2 class="premium-title">★ PREMIUM ★</h2>
-      <p style="font-family: 'Orbitron', sans-serif; color: var(--gold); font-size: 1.2rem; margin-bottom: 14px; text-shadow: 0 0 10px rgba(255, 215, 0, 0.7);">
-        PRÓXIMAMENTE
-      </p>
-      <p style="color: #e2e8f0; font-size: 0.9rem; margin-bottom: 26px;">
-        Estamos preparando paquetes VIP, fuentes exclusivas y beneficios únicos para miembros Premium de ANGELOSTORE.
-      </p>
-      <button class="btn-gold" onclick="showCatalogHome()">← Volver al Catálogo</button>
-    </section>
-
-  </div>
-
-  <!-- ================= MODALES DE LOGIN Y REGISTRO ================= -->
+  <!-- Modal Iniciar Sesión -->
   <div class="modal-overlay" id="loginModal">
     <div class="modal-box">
-      <button class="close-btn" onclick="closeModal('loginModal')">&times;</button>
+      <button class="modal-close" onclick="closeModal('loginModal')">&times;</button>
       <h2 class="modal-title">INICIAR SESIÓN</h2>
       <form onsubmit="handleAuth(event, 'login')">
         <div class="form-group">
-          <label for="loginEmail">Correo o Usuario</label>
-          <input type="text" id="loginEmail" placeholder="Ej: SoyCham" required />
+          <label for="loginEmail">Correo electrónico o usuario</label>
+          <input type="text" id="loginEmail" placeholder="tu@correo.com" required />
         </div>
         <div class="form-group">
           <label for="loginPass">Contraseña</label>
           <input type="password" id="loginPass" placeholder="••••••••" required />
         </div>
-        <button type="submit" class="btn-neon">Entrar ahora</button>
+        <button type="submit" class="btn-neon">Entrar</button>
       </form>
     </div>
   </div>
 
+  <!-- Modal Registrarse -->
   <div class="modal-overlay" id="registerModal">
     <div class="modal-box">
-      <button class="close-btn" onclick="closeModal('registerModal')">&times;</button>
+      <button class="modal-close" onclick="closeModal('registerModal')">&times;</button>
       <h2 class="modal-title">CREAR CUENTA</h2>
       <form onsubmit="handleAuth(event, 'register')">
         <div class="form-group">
-          <label for="regUser">Nombre de Usuario</label>
-          <input type="text" id="regUser" placeholder="Ej: SoyCham" required />
+          <label for="regUser">Nombre de usuario</label>
+          <input type="text" id="regUser" placeholder="Tu apodo" required />
         </div>
         <div class="form-group">
-          <label for="regEmail">Correo Electrónico</label>
+          <label for="regEmail">Correo electrónico</label>
           <input type="email" id="regEmail" placeholder="tu@correo.com" required />
         </div>
         <div class="form-group">
           <label for="regPass">Contraseña</label>
-          <input type="password" id="regPass" placeholder="Mínimo 6 caracteres" minlength="6" required />
+          <input type="password" id="regPass" placeholder="Mínimo 6 caracteres" required />
         </div>
-        <button type="submit" class="btn-neon">Registrarme</button>
+        <button type="submit" class="btn-neon">Registrarse</button>
       </form>
     </div>
   </div>
 
-  <!-- NOTIFICACIÓN FLOTANTE -->
+  <!-- Notificación -->
   <div class="toast" id="toast"></div>
 
   <script>
-    // Modales
+    function toggleDrawer() {
+      document.getElementById('drawerOverlay').classList.toggle('active');
+      document.getElementById('sideDrawer').classList.toggle('open');
+    }
+
     function openModal(id) {
       document.getElementById(id).classList.add('active');
     }
@@ -643,21 +558,60 @@
       document.getElementById(id).classList.remove('active');
     }
 
-    window.onclick = function(event) {
-      if (event.target.classList.contains('modal-overlay')) {
-        event.target.classList.remove('active');
+    window.addEventListener('click', (e) => {
+      if (e.target.classList.contains('modal-overlay')) {
+        e.target.classList.remove('active');
       }
-    };
+    });
 
-    // Toast de aviso
-    function showToast(message) {
+    function showToast(msg) {
       const toast = document.getElementById('toast');
-      toast.textContent = message;
+      toast.textContent = msg;
       toast.classList.add('show');
-      setTimeout(() => {
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
         toast.classList.remove('show');
       }, 2800);
     }
 
-    // Autenticación
-    function hand
+    function openCatalog() {
+      document.getElementById('heroSection').style.display = 'none';
+      document.getElementById('catalogSection').classList.add('active');
+    }
+
+    function showHome() {
+      document.getElementById('catalogSection').classList.remove('active');
+      document.getElementById('heroSection').style.display = 'block';
+    }
+
+    function enterAsGuest() {
+      document.getElementById('drawerStatus').textContent = 'Estado: Invitado';
+      showToast('Entrando como invitado...');
+      setTimeout(openCatalog, 500);
+    }
+
+    function externalLogin(provider) {
+      document.getElementById('drawerStatus').textContent = `Estado: Conectado con ${provider}`;
+      showToast(`Continuando con ${provider}...`);
+      setTimeout(openCatalog, 600);
+    }
+
+    function handleAuth(e, type) {
+      e.preventDefault();
+      if (type === 'login') {
+        const userVal = document.getElementById('loginEmail').value.trim();
+        document.getElementById('drawerStatus').textContent = `Usuario: ${userVal}`;
+        closeModal('loginModal');
+        showToast('¡Sesión iniciada!');
+      } else {
+        const regVal = document.getElementById('regUser').value.trim();
+        document.getElementById('drawerStatus').textContent = `Usuario: ${regVal}`;
+        closeModal('registerModal');
+        showToast('¡Cuenta creada con éxito!');
+      }
+      setTimeout(openCatalog, 600);
+    }
+  </script>
+</body>
+  </html>
+
