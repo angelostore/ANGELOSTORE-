@@ -45,7 +45,6 @@
       position: relative;
     }
 
-    /* Capa oscura suave para que el texto siempre se lea claro sobre cualquier fondo */
     body.has-bg-image::before {
       content: '';
       position: fixed;
@@ -62,7 +61,6 @@
       z-index: 1;
     }
 
-    /* Barra superior con botón de menú */
     .top-bar {
       position: fixed;
       top: 0;
@@ -112,7 +110,6 @@
       text-shadow: 0 0 10px rgba(0, 229, 255, 0.45);
     }
 
-    /* Tarjeta principal */
     .hero-container {
       width: 100%;
       max-width: 440px;
@@ -249,7 +246,6 @@
       padding: 0 10px;
     }
 
-    /* Menú lateral */
     .drawer-overlay {
       position: fixed;
       inset: 0;
@@ -311,7 +307,6 @@
       border: 1px solid rgba(0, 229, 255, 0.15);
     }
 
-    /* Modales */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -387,7 +382,6 @@
       box-shadow: 0 0 10px rgba(0, 229, 255, 0.35);
     }
 
-    /* Vista del catálogo */
     .catalog-section {
       display: none;
       width: 100%;
@@ -431,7 +425,6 @@
       border-color: var(--neon-blue);
     }
 
-    /* Sección de Fondos */
     .backgrounds-box {
       display: none;
       margin-top: 12px;
@@ -505,7 +498,6 @@
       background: var(--neon-blue-hover);
     }
 
-    /* Toast de notificación */
     .toast {
       position: fixed;
       bottom: 24px;
@@ -534,9 +526,8 @@
 </head>
 <body>
 
-  <!-- Barra superior -->
   <header class="top-bar">
-    <button class="hamburger-btn" onclick="toggleDrawer()" aria-label="Abrir menú">
+    <button type="button" class="hamburger-btn" onclick="toggleDrawer()" aria-label="Abrir menú">
       <span></span>
       <span></span>
       <span></span>
@@ -545,97 +536,92 @@
     <div style="width: 44px;"></div>
   </header>
 
-  <!-- Menú lateral -->
   <div class="drawer-overlay" id="drawerOverlay" onclick="toggleDrawer()"></div>
   <aside class="side-drawer" id="sideDrawer">
     <div class="drawer-header">
       <span class="top-brand">MENÚ</span>
-      <button class="close-btn" onclick="toggleDrawer()">&times;</button>
+      <button type="button" class="close-btn" onclick="toggleDrawer()">&times;</button>
     </div>
     <div class="drawer-user" id="drawerStatus">Estado: Invitado</div>
-    <button class="btn-outline-neon" onclick="toggleDrawer(); showHome();">Inicio</button>
-    <button class="btn-outline-neon" onclick="toggleDrawer(); openCatalog();">Ver Catálogo</button>
-    <button class="btn-outline-neon" onclick="toggleDrawer(); openCatalog('backgroundsBox');">Fondos</button>
-    <button class="btn-outline-neon" onclick="toggleDrawer(); openModal('loginModal');">Iniciar Sesión</button>
-    <button class="btn-outline-neon" onclick="toggleDrawer(); openModal('registerModal');">Registrarse</button>
+    <button type="button" class="btn-outline-neon" onclick="toggleDrawer(); showHome();">Inicio</button>
+    <button type="button" class="btn-outline-neon" onclick="toggleDrawer(); openCatalog();">Ver Catálogo</button>
+    <button type="button" class="btn-outline-neon" onclick="toggleDrawer(); openCatalog('backgroundsBox');">Fondos</button>
+    <button type="button" class="btn-outline-neon" onclick="toggleDrawer(); openModal('loginModal');">Iniciar Sesión</button>
+    <button type="button" class="btn-outline-neon" onclick="toggleDrawer(); openModal('registerModal');">Registrarse</button>
   </aside>
 
-  <!-- Pantalla de inicio -->
   <main class="hero-container" id="heroSection">
     <h1 class="brand-title">ANGELOSTORE</h1>
     <p class="brand-subtitle">Tu tienda digital, recursos y diseños exclusivos</p>
 
     <div class="btn-group">
-      <button class="btn-neon" onclick="openModal('loginModal')">Iniciar Sesión</button>
-      <button class="btn-outline-neon" onclick="openModal('registerModal')">Registrarse</button>
+      <button type="button" class="btn-neon" onclick="openModal('loginModal')">Iniciar Sesión</button>
+      <button type="button" class="btn-outline-neon" onclick="openModal('registerModal')">Registrarse</button>
     </div>
 
     <div class="divider"><span>O CONTINÚA CON</span></div>
 
     <div class="btn-group">
-      <button class="btn-outline-neon" onclick="externalLogin('Google')">
+      <button type="button" class="btn-outline-neon" onclick="externalLogin('Google')">
         <span>G</span> Continuar con Google
       </button>
-      <button class="btn-outline-neon" onclick="externalLogin('Discord')">
+      <button type="button" class="btn-outline-neon" onclick="externalLogin('Discord')">
         Continuar con Discord
       </button>
-      <button class="btn-neon" onclick="enterAsGuest()">Entrar como Invitado</button>
+      <button type="button" class="btn-neon" onclick="enterAsGuest()">Entrar como Invitado</button>
     </div>
   </main>
 
-  <!-- Vista previa del catálogo -->
   <section class="catalog-section" id="catalogSection">
     <h2 class="brand-title" style="font-size: 1.5rem;">CATÁLOGO ANGELOSTORE</h2>
     <p class="brand-subtitle" style="margin-bottom: 12px;">Explora los recursos disponibles</p>
 
     <div class="catalog-grid">
-      <div class="cat-card" onclick="showToast('Sección Packs y Recursos')">Packs y Recursos</div>
-      <div class="cat-card" onclick="showToast('Sección Diseños y Flyers')">Diseños y Flyers</div>
-      <div class="cat-card" onclick="toggleBackgrounds()">Fondos</div>
-      <div class="cat-card" onclick="showToast('Sección Edición y Extras')">Edición y Extras</div>
+      <button type="button" class="cat-card" onclick="showToast('Sección Packs y Recursos')">Packs y Recursos</button>
+      <button type="button" class="cat-card" onclick="showToast('Sección Diseños y Flyers')">Diseños y Flyers</button>
+      <button type="button" class="cat-card" onclick="toggleBackgrounds()">Fondos</button>
+      <button type="button" class="cat-card" onclick="showToast('Sección Edición y Extras')">Edición y Extras</button>
     </div>
 
-    <!-- Sección de Fondos integrada -->
     <div class="backgrounds-box active" id="backgroundsBox">
       <div class="bg-title">FONDOS DISPONIBLES</div>
       <div class="bg-gallery">
         <div class="bg-item">
           <img src="fondo-ciudad-verde.jpg" alt="Fondo Ciudad Verde" />
           <span>Ciudad Verde</span>
-          <button onclick="setBackground('fondo-ciudad-verde.jpg', 'Ciudad Verde')">Usar</button>
+          <button type="button" onclick="setBackground('fondo-ciudad-verde.jpg', 'Ciudad Verde')">Usar</button>
         </div>
 
         <div class="bg-item">
           <img src="fondo-morado-neon.jpg" alt="Fondo Morado Neón" />
           <span>Morado Neón</span>
-          <button onclick="setBackground('fondo-morado-neon.jpg', 'Morado Neón')">Usar</button>
+          <button type="button" onclick="setBackground('fondo-morado-neon.jpg', 'Morado Neón')">Usar</button>
         </div>
 
         <div class="bg-item">
           <img src="fondo-rojo-cromado.jpg" alt="Fondo Rojo Cromado" />
           <span>Rojo Cromado</span>
-          <button onclick="setBackground('fondo-rojo-cromado.jpg', 'Rojo Cromado')">Usar</button>
+          <button type="button" onclick="setBackground('fondo-rojo-cromado.jpg', 'Rojo Cromado')">Usar</button>
         </div>
       </div>
 
-      <button class="btn-outline-neon" style="margin-top: 12px;" onclick="resetBackground()">
+      <button type="button" class="btn-outline-neon" style="margin-top: 12px;" onclick="resetBackground()">
         Restaurar Fondo Azul Original
       </button>
     </div>
 
-    <button class="btn-gold" onclick="showToast('¡Acceso VIP / Destacados activado!')">
+    <button type="button" class="btn-gold" onclick="showToast('¡Acceso VIP / Destacados activado!')">
       VER DESTACADOS
     </button>
 
-    <button class="btn-outline-neon" style="margin-top: 14px;" onclick="showHome()">
+    <button type="button" class="btn-outline-neon" style="margin-top: 14px;" onclick="showHome()">
       Volver al Inicio
     </button>
   </section>
 
-  <!-- Modal Iniciar Sesión -->
   <div class="modal-overlay" id="loginModal">
     <div class="modal-box">
-      <button class="modal-close" onclick="closeModal('loginModal')">&times;</button>
+      <button type="button" class="modal-close" onclick="closeModal('loginModal')">&times;</button>
       <h2 class="modal-title">INICIAR SESIÓN</h2>
       <form onsubmit="handleAuth(event, 'login')">
         <div class="form-group">
@@ -651,10 +637,9 @@
     </div>
   </div>
 
-  <!-- Modal Registrarse -->
   <div class="modal-overlay" id="registerModal">
     <div class="modal-box">
-      <button class="modal-close" onclick="closeModal('registerModal')">&times;</button>
+      <button type="button" class="modal-close" onclick="closeModal('registerModal')">&times;</button>
       <h2 class="modal-title">CREAR CUENTA</h2>
       <form onsubmit="handleAuth(event, 'register')">
         <div class="form-group">
@@ -674,7 +659,6 @@
     </div>
   </div>
 
-  <!-- Notificación -->
   <div class="toast" id="toast"></div>
 
   <script>
@@ -725,4 +709,48 @@
     }
 
     function setBackground(imageFile, labelName) {
-      document.documentElement.style.se
+      document.documentElement.style.setProperty('--page-bg', `url('${imageFile}')`);
+      document.body.classList.add('has-bg-image');
+      showToast(`Fondo aplicado: ${labelName}`);
+    }
+
+    function resetB    function resetBackground() {
+      document.documentElement.style.setProperty(
+        '--page-bg',
+        'radial-gradient(circle at top, #0c1f3a 0%, #060b14 75%)'
+      );
+      document.body.classList.remove('has-bg-image');
+      showToast('Fondo azul original restaurado');
+    }
+
+    function enterAsGuest() {
+      document.getElementById('drawerStatus').textContent = 'Estado: Invitado';
+      showToast('Entrando como invitado...');
+      setTimeout(openCatalog, 500);
+    }
+
+    function externalLogin(provider) {
+      document.getElementById('drawerStatus').textContent = `Estado: Conectado con ${provider}`;
+      showToast(`Continuando con ${provider}...`);
+      setTimeout(openCatalog, 600);
+    }
+
+    function handleAuth(e, type) {
+      e.preventDefault();
+      if (type === 'login') {
+        const userVal = document.getElementById('loginEmail').value.trim();
+        document.getElementById('drawerStatus').textContent = `Usuario: ${userVal}`;
+        closeModal('loginModal');
+        showToast('¡Sesión iniciada!');
+      } else {
+        const regVal = document.getElementById('regUser').value.trim();
+        document.getElementById('drawerStatus').textContent = `Usuario: ${regVal}`;
+        closeModal('registerModal');
+        showToast('¡Cuenta creada con éxito!');
+      }
+      setTimeout(openCatalog, 600);
+    }
+  </script>
+</body>
+</html>
+
