@@ -18,7 +18,8 @@
       --gold: #ffd700;
       --gold-glow: 0 0 15px rgba(255, 215, 0, 0.55), 0 0 25px rgba(255, 215, 0, 0.25);
       --text-main: #ffffff;
-      --text-muted: #94a3b8;
+      --text-muted: #cbd5e1;
+      --page-bg: radial-gradient(circle at top, #0c1f3a 0%, #060b14 75%);
     }
 
     * {
@@ -29,7 +30,10 @@
 
     body {
       font-family: 'Poppins', sans-serif;
-      background: radial-gradient(circle at top, #0c1f3a 0%, var(--bg-dark) 75%);
+      background: var(--page-bg);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
       color: var(--text-main);
       min-height: 100vh;
       display: flex;
@@ -38,6 +42,24 @@
       justify-content: center;
       padding: 20px;
       overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Capa oscura suave para que el texto siempre se lea claro sobre cualquier fondo */
+    body.has-bg-image::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 10, 18, 0.52);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .top-bar,
+    .hero-container,
+    .catalog-section {
+      position: relative;
+      z-index: 1;
     }
 
     /* Barra superior con botón de menú */
@@ -369,14 +391,15 @@
     .catalog-section {
       display: none;
       width: 100%;
-      max-width: 520px;
+      max-width: 540px;
       background: var(--card-bg);
       border: 1px solid rgba(0, 229, 255, 0.3);
       border-radius: 20px;
       padding: 24px;
       text-align: center;
       box-shadow: var(--neon-glow);
-      margin-top: 50px;
+      margin-top: 56px;
+      backdrop-filter: blur(10px);
     }
 
     .catalog-section.active {
@@ -388,7 +411,7 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
-      margin: 18px 0 22px;
+      margin: 18px 0 18px;
     }
 
     .cat-card {
@@ -399,6 +422,87 @@
       font-weight: 600;
       font-size: 0.9rem;
       color: #e2e8f0;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .cat-card:hover {
+      background: rgba(0, 229, 255, 0.16);
+      border-color: var(--neon-blue);
+    }
+
+    /* Sección de Fondos */
+    .backgrounds-box {
+      display: none;
+      margin-top: 12px;
+      margin-bottom: 18px;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(6, 11, 20, 0.72);
+      border: 1px solid rgba(0, 229, 255, 0.25);
+      text-align: left;
+    }
+
+    .backgrounds-box.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .bg-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.95rem;
+      color: var(--neon-blue);
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .bg-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .bg-item {
+      background: rgba(12, 22, 38, 0.9);
+      border: 1px solid rgba(0, 229, 255, 0.25);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 6px;
+      gap: 6px;
+    }
+
+    .bg-item img {
+      width: 100%;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .bg-item span {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      text-align: center;
+    }
+
+    .bg-item button {
+      width: 100%;
+      padding: 6px 8px;
+      border: none;
+      border-radius: 8px;
+      background: var(--neon-blue);
+      color: #03101c;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .bg-item button:hover {
+      background: var(--neon-blue-hover);
     }
 
     /* Toast de notificación */
@@ -451,6 +555,7 @@
     <div class="drawer-user" id="drawerStatus">Estado: Invitado</div>
     <button class="btn-outline-neon" onclick="toggleDrawer(); showHome();">Inicio</button>
     <button class="btn-outline-neon" onclick="toggleDrawer(); openCatalog();">Ver Catálogo</button>
+    <button class="btn-outline-neon" onclick="toggleDrawer(); openCatalog('backgroundsBox');">Fondos</button>
     <button class="btn-outline-neon" onclick="toggleDrawer(); openModal('loginModal');">Iniciar Sesión</button>
     <button class="btn-outline-neon" onclick="toggleDrawer(); openModal('registerModal');">Registrarse</button>
   </aside>
@@ -484,10 +589,38 @@
     <p class="brand-subtitle" style="margin-bottom: 12px;">Explora los recursos disponibles</p>
 
     <div class="catalog-grid">
-      <div class="cat-card">Packs y Recursos</div>
-      <div class="cat-card">Diseños y Flyers</div>
-      <div class="cat-card">Tipografías</div>
-      <div class="cat-card">Edición y Extras</div>
+      <div class="cat-card" onclick="showToast('Sección Packs y Recursos')">Packs y Recursos</div>
+      <div class="cat-card" onclick="showToast('Sección Diseños y Flyers')">Diseños y Flyers</div>
+      <div class="cat-card" onclick="toggleBackgrounds()">Fondos</div>
+      <div class="cat-card" onclick="showToast('Sección Edición y Extras')">Edición y Extras</div>
+    </div>
+
+    <!-- Sección de Fondos integrada -->
+    <div class="backgrounds-box active" id="backgroundsBox">
+      <div class="bg-title">FONDOS DISPONIBLES</div>
+      <div class="bg-gallery">
+        <div class="bg-item">
+          <img src="fondo-ciudad-verde.jpg" alt="Fondo Ciudad Verde" />
+          <span>Ciudad Verde</span>
+          <button onclick="setBackground('fondo-ciudad-verde.jpg', 'Ciudad Verde')">Usar</button>
+        </div>
+
+        <div class="bg-item">
+          <img src="fondo-morado-neon.jpg" alt="Fondo Morado Neón" />
+          <span>Morado Neón</span>
+          <button onclick="setBackground('fondo-morado-neon.jpg', 'Morado Neón')">Usar</button>
+        </div>
+
+        <div class="bg-item">
+          <img src="fondo-rojo-cromado.jpg" alt="Fondo Rojo Cromado" />
+          <span>Rojo Cromado</span>
+          <button onclick="setBackground('fondo-rojo-cromado.jpg', 'Rojo Cromado')">Usar</button>
+        </div>
+      </div>
+
+      <button class="btn-outline-neon" style="margin-top: 12px;" onclick="resetBackground()">
+        Restaurar Fondo Azul Original
+      </button>
     </div>
 
     <button class="btn-gold" onclick="showToast('¡Acceso VIP / Destacados activado!')">
@@ -574,9 +707,12 @@
       }, 2800);
     }
 
-    function openCatalog() {
+    function openCatalog(focusId = null) {
       document.getElementById('heroSection').style.display = 'none';
       document.getElementById('catalogSection').classList.add('active');
+      if (focusId === 'backgroundsBox') {
+        document.getElementById('backgroundsBox').classList.add('active');
+      }
     }
 
     function showHome() {
@@ -584,34 +720,9 @@
       document.getElementById('heroSection').style.display = 'block';
     }
 
-    function enterAsGuest() {
-      document.getElementById('drawerStatus').textContent = 'Estado: Invitado';
-      showToast('Entrando como invitado...');
-      setTimeout(openCatalog, 500);
+    function toggleBackgrounds() {
+      document.getElementById('backgroundsBox').classList.toggle('active');
     }
 
-    function externalLogin(provider) {
-      document.getElementById('drawerStatus').textContent = `Estado: Conectado con ${provider}`;
-      showToast(`Continuando con ${provider}...`);
-      setTimeout(openCatalog, 600);
-    }
-
-    function handleAuth(e, type) {
-      e.preventDefault();
-      if (type === 'login') {
-        const userVal = document.getElementById('loginEmail').value.trim();
-        document.getElementById('drawerStatus').textContent = `Usuario: ${userVal}`;
-        closeModal('loginModal');
-        showToast('¡Sesión iniciada!');
-      } else {
-        const regVal = document.getElementById('regUser').value.trim();
-        document.getElementById('drawerStatus').textContent = `Usuario: ${regVal}`;
-        closeModal('registerModal');
-        showToast('¡Cuenta creada con éxito!');
-      }
-      setTimeout(openCatalog, 600);
-    }
-  </script>
-</body>
-  </html>
-
+    function setBackground(imageFile, labelName) {
+      document.documentElement.style.se
